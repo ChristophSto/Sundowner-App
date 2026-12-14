@@ -48,3 +48,7 @@ Dies ist ein nicht zugelassener Prototyp. Er ersetzt weder AFM/POH, genehmigte C
 - „Anlassen im Flug“ und elektrische Trimmung ausgelassen.
 - Service-Worker-Cache aktualisiert, damit die neue Version offline geladen wird.
 - Vor betrieblicher Verwendung zwingend mit der aktuellen freigegebenen POH/AFM-Ausgabe abgleichen.
+
+
+## App-Symbol (Update)
+Das PWA-App-Symbol wurde aktualisiert. Die Titelgrafik (`images/sundowner-title.jpg`) und die Cockpitgrafik bleiben unverändert. Für die Veröffentlichung die Dateien `manifest.webmanifest`, `sw.js` sowie `images/app-icon-192.png` und `images/app-icon-512.png` mit den bestehenden Dateien im Repository ersetzen bzw. ergänzen.
