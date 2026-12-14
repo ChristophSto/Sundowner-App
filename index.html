@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b2b"><meta name="description" content="Persönlicher Sundowner C23 Flugbegleiter">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Sundowner C23</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--panel2:#1a2a40;--line:#2b3c53;--txt:#edf3fa;--muted:#9aabc0;--accent:#73c7d4;--ok:#70c69a;--warn:#f0c16a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2b,#0b1220 280px);color:var(--txt);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:24px 18px 16px;max-width:760px;margin:auto} .eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:800}h1{font-size:29px;margin:5px 0 2px;letter-spacing:.5px}.sub{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:0 14px 100px}.hero{background:linear-gradient(130deg,#203b53,#15263b);border:1px solid #34516a;border-radius:20px;padding:18px;margin-bottom:16px}.hero strong{font-size:18px}.hero p{color:#c3d4e4;font-size:13px;margin:6px 0 0;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 14px;min-height:112px;text-align:left;color:var(--txt);cursor:pointer}.tile .ico{font-size:24px}.tile b{display:block;margin-top:8px}.tile small{color:var(--muted)}
+.section{display:none}.section.active{display:block}.back{background:none;border:0;color:var(--accent);font-size:14px;padding:8px 0 16px;cursor:pointer}
+h2{font-size:22px;margin:4px 0 14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}.muted{color:var(--muted);font-size:13px;line-height:1.5}.notice{border-left:3px solid var(--warn);padding:10px 12px;background:#302a1c;border-radius:8px;color:#f5dfb8;font-size:12px;line-height:1.45;margin:12px 0}
+label{display:block;color:#c5d3e2;font-size:12px;margin:12px 0 5px}input,textarea{width:100%;background:#0d1726;border:1px solid #34485f;border-radius:10px;padding:12px;color:var(--txt);font:inherit}input:focus,textarea:focus{outline:2px solid var(--accent)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.primary,.action{background:var(--accent);color:#08202a;border:0;border-radius:11px;padding:12px 15px;font-weight:750;cursor:pointer}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;cursor:pointer}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.result{font-size:25px;font-weight:800}.metric{background:#0d1726;border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:20px}
+.item{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input[type=checkbox]{width:21px;height:21px;accent-color:var(--ok);flex:none;margin-top:1px}.item span{flex:1}.done{text-decoration:line-through;color:var(--muted)}
+.progress{height:7px;background:#26364b;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--ok);width:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101b2bf2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}nav button{background:none;border:0;color:var(--muted);padding:8px 12px;font-size:12px}nav button.active{color:var(--accent)}
+.cockpit-entry{cursor:pointer;border-color:#47647d}.cockpit-map{position:relative;border-radius:15px;overflow:hidden;border:1px solid var(--line);background:#101b2b}.cockpit-map img{display:block;width:100%;height:auto}.hotspot{position:absolute;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:#12384b;color:#fff;font-weight:800;box-shadow:0 2px 9px #0009;cursor:pointer}.hotspot:focus,.hotspot:hover{background:var(--accent);color:#08202a;outline:2px solid #fff}.h1{left:36%;top:43%}.h2{left:69%;top:43%}.h3{left:88%;top:44%}.h4{left:48%;top:72%}.h5{left:62%;top:79%}.zone-row{padding:11px 0;border-bottom:1px solid var(--line);border-radius:8px}.zone-row:last-child{border:0}.zone-row.selected{background:#203b53;padding:11px;border:1px solid var(--accent)}.smallbtn{font-size:12px;padding:8px 10px}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+footer{color:#71839a;font-size:11px;text-align:center;padding:24px 8px}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">PERSONAL FLIGHT COMPANION</div><h1>SUNDOWNER C23</h1><div class="sub">D-EGYA · Persönliche Offline-App</div></header>
+<main>
+<section id="home" class="section active">
+ <div class="hero hero-photo"><img class="cover-photo" src="images/sundowner-title.jpg" alt="Deine Sundowner C23 D-EGYA"><div class="hero-copy"><strong>Willkommen an Bord.</strong><p>Deine persönliche Sammlung für Checklisten, Beladungsübersicht und Flugzeugunterlagen.</p></div></div>
+ <div class="grid">
+  <button class="tile" onclick="show('lists')"><div class="ico">☑️</div><b>Checklisten</b><small>Flugphasen & eigene Listen</small></button>
+  <button class="tile" onclick="show('wb')"><div class="ico">⚖️</div><b>Weight & Balance</b><small>Startbeladung berechnen</small></button>
+  <button class="tile" onclick="show('notes')"><div class="ico">📝</div><b>Flugnotizen</b><small>Persönliche Einträge</small></button>
+  <button class="tile" onclick="show('docs')"><div class="ico">📚</div><b>Dokumente</b><small>Handbuch & Unterlagen</small></button>
+ </div>
+ <div class="card"><div class="row"><b>App-Status</b><span style="color:var(--ok);font-size:12px">● Lokal auf diesem Gerät</span></div><p class="muted">Deine Einträge bleiben in diesem Browser auf deinem Gerät gespeichert. Regelmäßig exportieren bzw. sichern.</p></div>
+</section>
+<section id="lists" class="section"><button class="back" onclick="show('home')">← Übersicht</button><div class="cockpit-banner"><img src="images/sundowner-cockpit.jpg" alt="Cockpit der Sundowner C23 D-EGYA"><div><b>COCKPIT CHECKLISTEN</b><small>Dein persönliches Cockpit · D-EGYA</small></div></div><h2>Checklisten</h2>
+ <div class="notice">Die Rubriken sind vorbereitet, aber noch ohne operative Prüfpunkte. Die Inhalte werden erst nach Abgleich mit dem gültigen POH und den freigegebenen Unterlagen eingetragen. Diese App ersetzt keine genehmigten Flugunterlagen.</div>
+ <div class="card cockpit-entry" onclick="show('cockpitDetail')" role="button" tabindex="0"><div class="row"><div><b>✈ Cockpit-Checkliste</b><div class="muted">Cockpitfoto mit markierten Instrumenten- und Bedienbereichen</div></div><span style="color:var(--accent);font-size:22px">›</span></div></div><div id="listGroups"></div><div class="card"><b>Eigene Checkliste anlegen</b><label>Name</label><input id="newListName" placeholder="z. B. Persönliche Ausrüstung"><button class="primary" style="margin-top:10px" onclick="addList()">Liste anlegen</button></div>
+</section>
+<section id="listDetail" class="section"><button class="back" onclick="show('lists')">← Checklisten</button><h2 id="detailTitle"></h2><div class="muted" id="detailDesc"></div><div class="progress"><i id="listProgress"></i></div><div class="row muted"><span id="listCount">0 / 0 erledigt</span><button class="secondary smallbtn" onclick="resetCurrent()">Zurücksetzen</button></div><div id="checkItems"></div><div class="card"><b>Prüfpunkt ergänzen</b><input id="newItem" placeholder="Eigener Eintrag"><button class="primary" style="margin-top:9px" onclick="addItem()">Hinzufügen</button></div></section>
+<section id="cockpitDetail" class="section">
+ <button class="back" onclick="show('lists')">← Checklisten</button>
+ <h2>Cockpit-Checkliste</h2>
+ <p class="muted">Visuelle Orientierung am Cockpit der D-EGYA. Die Markierungen bezeichnen sichtbare Bereiche des abgebildeten Panels.</p>
+ <div class="notice"><b>Wichtiger Hinweis:</b> Diese Grafik ist eine Orientierungshilfe, keine Bedienungsanweisung und keine flugbetriebliche Checkliste. Es sind bewusst keine Schaltstellungen, Prüfhandlungen oder Reihenfolgen vorgegeben. Die tatsächlichen Prüfpunkte müssen aus dem gültigen POH und den für D-EGYA freigegebenen Unterlagen übernommen und geprüft werden.</div>
+ <div class="cockpit-map">
+  <img src="images/sundowner-cockpit.jpg" alt="Cockpit der Sundowner C23 D-EGYA mit nummerierten Orientierungsbereichen">
+  <button class="hotspot h1" onclick="selectCockpitZone(1)" aria-label="Bereich 1">1</button>
+  <button class="hotspot h2" onclick="selectCockpitZone(2)" aria-label="Bereich 2">2</button>
+  <button class="hotspot h3" onclick="selectCockpitZone(3)" aria-label="Bereich 3">3</button>
+  <button class="hotspot h4" onclick="selectCockpitZone(4)" aria-label="Bereich 4">4</button>
+  <button class="hotspot h5" onclick="selectCockpitZone(5)" aria-label="Bereich 5">5</button>
+ </div>
+ <div class="card"><b>Markierte Cockpitbereiche</b>
+  <div class="zone-row" id="zone1"><b>1 · Flug- und Triebwerksinstrumente</b><div class="muted">Instrumentengruppe auf der linken und mittleren Seite des Panels</div></div>
+  <div class="zone-row" id="zone2"><b>2 · Funk- und Navigationsgeräte</b><div class="muted">Gerätestapel im mittleren/rechten Panelbereich</div></div>
+  <div class="zone-row" id="zone3"><b>3 · Rechte Panel- und Schalterbereiche</b><div class="muted">Rechte Instrumentenbrett- und Schalterzone</div></div>
+  <div class="zone-row" id="zone4"><b>4 · Untere Schalter- und Bedienleiste</b><div class="muted">Untere Panelzone mit sichtbaren Schaltern und Beschriftungen</div></div>
+  <div class="zone-row" id="zone5"><b>5 · Steuerhörner und Mittelkonsole</b><div class="muted">Steuer- und Bedienbereich vor den Sitzen</div></div>
+ </div>
+ <div class="card"><div class="row"><b>Eigene Cockpit-Prüfpunkte</b><span class="muted">Persönliche Notizen</span></div><p class="muted">Hier können später geprüfte Punkte den jeweiligen Bildbereichen zugeordnet werden. Bis zur POH-Prüfung bleiben die operativen Punkte leer.</p><label>Neuen persönlichen Punkt notieren</label><input id="cockpitNote" placeholder="Eigener Hinweis (keine Flugverfahren)"><button class="primary" style="margin-top:9px" onclick="addCockpitNote()">Notiz hinzufügen</button><div id="cockpitNotes"></div></div>
+</section>
+<section id="wb" class="section"><button class="back" onclick="show('home')">← Übersicht</button><h2>Weight & Balance</h2>
+ <div class="notice"><b>Vorläufige Umsetzung – nicht für Flugfreigaben verwenden.</b><br>Die Werte unten wurden aus deiner Excel-Datei ausgelesen und sind noch nicht abschließend mit dem gültigen W&B-Dokument/POH verifiziert. Es werden bewusst keine zulässigen Grenzen oder „OK“-Freigaben angezeigt. Vor Nutzung im Flugbetrieb müssen Daten, Einheiten, Formeln und Schwerpunktdiagramm unabhängig geprüft werden.</div>
+ <div class="card"><b>Flugzeugdaten (aus Excel übernommen)</b><div class="two">
+ <div><label>Leergewicht (kg)</label><input id="emptyW" type="number" step="0.1" value="719"></div><div><label>Leermoment (kg·m)</label><input id="emptyM" type="number" step="0.1" value="2024"></div>
+ <div><label>Vordersitze Hebelarm (m)</label><input id="frontArm" type="number" step="0.01" value="2.79"></div><div><label>Rücksitze Hebelarm (m)</label><input id="rearArm" type="number" step="0.01" value="3.61"></div>
+ <div><label>Kraftstoff Hebelarm (m)</label><input id="fuelArm" type="number" step="0.01" value="2.97"></div><div><label>Gepäck Hebelarm (m)</label><input id="bagArm" type="number" step="0.01" value="4.24"></div>
+ <div><label>Kraftstoffdichte (kg/L)</label><input id="density" type="number" step="0.01" value="0.78"></div></div></div>
+ <div class="card"><b>Beladung</b><div class="two">
+ <div><label>Pilot (kg)</label><input id="pilot" type="number" min="0" step="0.1" value="0"></div><div><label>Copilot (kg)</label><input id="copilot" type="number" min="0" step="0.1" value="0"></div>
+ <div><label>Hinten links (kg)</label><input id="rearL" type="number" min="0" step="0.1" value="0"></div><div><label>Hinten rechts (kg)</label><input id="rearR" type="number" min="0" step="0.1" value="0"></div>
+ <div><label>Gepäck (kg)</label><input id="baggage" type="number" min="0" step="0.1" value="0"></div><div><label>Kraftstoff (Liter)</label><input id="fuel" type="number" min="0" step="0.1" value="0"></div></div>
+ <button class="primary" style="width:100%;margin-top:15px" onclick="calcWB()">Berechnen</button></div>
+ <div class="card"><b>Rechnerisches Ergebnis – Startbeladung</b><div class="grid" style="margin-top:12px">
+ <div class="metric"><small>Gesamtmasse</small><strong id="totalW">— kg</strong></div><div class="metric"><small>Gesamtmoment</small><strong id="totalM">— kg·m</strong></div><div class="metric"><small>Schwerpunkt (Moment / Masse)</small><strong id="cg">— m</strong></div><div class="metric"><small>Zuladung gegenüber Leergewicht</small><strong id="payload">— kg</strong></div></div>
+ <p class="muted" id="wbExplain">Werte eingeben und „Berechnen“ wählen. Ergebnis ist eine reine Rechenhilfe ohne Grenzwertprüfung.</p></div>
+</section>
+<section id="notes" class="section"><button class="back" onclick="show('home')">← Übersicht</button><h2>Flugnotizen</h2><div class="card"><label>Neue Notiz</label><textarea id="noteText" rows="4" placeholder="Persönliche Notizen, Merkhilfen ..."></textarea><button class="primary" style="margin-top:10px" onclick="saveNote()">Notiz speichern</button></div><div id="notesList"></div></section>
+<section id="docs" class="section"><button class="back" onclick="show('home')">← Übersicht</button><h2>Dokumente</h2><p class="muted">Die Unterlagen aus deiner ZIP-Sammlung sind hier als Referenz abgelegt. Das eingescannte POH konnte nicht zuverlässig maschinell ausgelesen werden; die Checklistenpunkte müssen daher anhand der Originalseiten manuell verifiziert und übertragen werden.</p><div id="docLinks"></div></section>
+<footer>Sundowner C23 · Persönlicher Prototyp · Keine zugelassene Luftfahrtsoftware</footer>
+</main>
+<nav><button class="active" onclick="show('home',this)">⌂<br>Start</button><button onclick="show('lists',this)">☑<br>Listen</button><button onclick="show('wb',this)">⚖<br>W&B</button><button onclick="show('docs',this)">▤<br>Dokumente</button></nav>
+<script>
+const defaults=[
+{name:"Vorflugkontrolle",desc:"Außenkontrolle – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Vorbereitung",desc:"Vor dem Anlassen – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Triebwerkstart",desc:"Engine Start – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Rollen",desc:"Taxi – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Vor dem Start",desc:"Before Takeoff – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Steigflug & Reiseflug",desc:"Climb / Cruise – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Sinkflug & Anflug",desc:"Descent / Approach – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Landung",desc:"Landing – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Nach der Landung",desc:"After Landing – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Abstellen",desc:"Shutdown / Securing – Prüfpunkte noch anhand POH zu erfassen",items:[]},
+{name:"Notfallverfahren",desc:"Nur nach Abgleich mit den offiziellen Notfallverfahren",items:[]}
+];
+let lists=JSON.parse(localStorage.getItem('c23lists')||'null')||defaults;
+let current=-1;
+function persist(){localStorage.setItem('c23lists',JSON.stringify(lists))}
+function show(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='lists')renderLists();if(id==='notes')renderNotes();if(id==='docs')renderDocs();if(id==='cockpitDetail')renderCockpitNotes()}
+function renderLists(){let el=document.getElementById('listGroups');el.innerHTML='';lists.forEach((l,i)=>{let d=document.createElement('button');d.className='tile';d.style.width='100%';d.style.margin='5px 0';d.innerHTML=`<div class="row"><b>${esc(l.name)}</b><span>›</span></div><small>${l.items.length} persönliche Prüfpunkte</small>`;d.onclick=()=>openList(i);el.append(d)})}
+function openList(i){current=i;document.getElementById('detailTitle').textContent=lists[i].name;document.getElementById('detailDesc').textContent=lists[i].desc||'Eigene Checkliste';show('listDetail');renderItems()}
+function renderItems(){let l=lists[current],el=document.getElementById('checkItems');el.innerHTML='';let done=l.items.filter(x=>x.done).length;document.getElementById('listCount').textContent=`${done} / ${l.items.length} erledigt`;document.getElementById('listProgress').style.width=(l.items.length?done/l.items.length*100:0)+'%';l.items.forEach((it,i)=>{let row=document.createElement('div');row.className='item';let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.done;cb.onchange=()=>{it.done=cb.checked;persist();renderItems()};let span=document.createElement('span');span.textContent=it.text;if(it.done)span.className='done';let del=document.createElement('button');del.className='secondary smallbtn';del.textContent='×';del.onclick=()=>{l.items.splice(i,1);persist();renderItems()};row.append(cb,span,del);el.append(row)})}
+function addList(){let n=document.getElementById('newListName').value.trim();if(!n)return;lists.push({name:n,desc:'Persönliche Checkliste',items:[]});persist();document.getElementById('newListName').value='';renderLists()}
+function addItem(){let v=document.getElementById('newItem').value.trim();if(!v)return;lists[current].items.push({text:v,done:false});document.getElementById('newItem').value='';persist();renderItems()}
+function resetCurrent(){lists[current].items.forEach(x=>x.done=false);persist();renderItems()}
+function val(id){return Math.max(0,Number(document.getElementById(id).value)||0)}
+function selectCockpitZone(n){document.querySelectorAll('.zone-row').forEach(x=>x.classList.remove('selected'));let el=document.getElementById('zone'+n);if(el){el.classList.add('selected');el.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+function addCockpitNote(){let input=document.getElementById('cockpitNote'),v=input.value.trim();if(!v)return;let a=JSON.parse(localStorage.getItem('c23cockpitnotes')||'[]');a.unshift({text:v,date:new Date().toLocaleString('de-DE')});localStorage.setItem('c23cockpitnotes',JSON.stringify(a));input.value='';renderCockpitNotes()}
+function renderCockpitNotes(){let a=JSON.parse(localStorage.getItem('c23cockpitnotes')||'[]'),el=document.getElementById('cockpitNotes');if(!el)return;el.innerHTML='';a.forEach((n,i)=>{let d=document.createElement('div');d.className='item';let s=document.createElement('span');s.textContent=n.text+' · '+n.date;let b=document.createElement('button');b.className='secondary smallbtn';b.textContent='×';b.onclick=()=>{a.splice(i,1);localStorage.setItem('c23cockpitnotes',JSON.stringify(a));renderCockpitNotes()};d.append(s,b);el.append(d)})}
+function calcWB(){let ew=val('emptyW'),em=val('emptyM'),fa=val('frontArm'),ra=val('rearArm'),fua=val('fuelArm'),ba=val('bagArm'),den=val('density');let front=val('pilot')+val('copilot'),rear=val('rearL')+val('rearR'),bag=val('baggage'),fuel=val('fuel')*den;let w=ew+front+rear+bag+fuel,m=em+front*fa+rear*ra+bag*ba+fuel*fua;document.getElementById('totalW').textContent=w.toFixed(1)+' kg';document.getElementById('totalM').textContent=m.toFixed(1)+' kg·m';document.getElementById('cg').textContent=w? (m/w).toFixed(3)+' m':'— m';document.getElementById('payload').textContent=(w-ew).toFixed(1)+' kg';document.getElementById('wbExplain').textContent='Rechnung gemäß den derzeit aus der Excel-Datei übernommenen Hebelarmen und der Kraftstoffdichte. Einzelne Personenpositionen werden je Sitzreihe zusammengefasst. Keine Prüfung gegen MTOM, Sitz-/Gepäckgrenzen oder Schwerpunkt-Hüllkurve.'}
+function saveNote(){let t=document.getElementById('noteText').value.trim();if(!t)return;let a=JSON.parse(localStorage.getItem('c23notes')||'[]');a.unshift({text:t,date:new Date().toLocaleString('de-DE')});localStorage.setItem('c23notes',JSON.stringify(a));document.getElementById('noteText').value='';renderNotes()}
+function renderNotes(){let a=JSON.parse(localStorage.getItem('c23notes')||'[]'),el=document.getElementById('notesList');el.innerHTML=a.length?'':'<div class="empty">Noch keine Notizen gespeichert.</div>';a.forEach((n,i)=>{let c=document.createElement('div');c.className='card';c.innerHTML=`<small class="muted">${esc(n.date)}</small><p>${esc(n.text).replace(/\\n/g,'<br>')}</p>`;let b=document.createElement('button');b.className='secondary smallbtn';b.textContent='Löschen';b.onclick=()=>{a.splice(i,1);localStorage.setItem('c23notes',JSON.stringify(a));renderNotes()};c.append(b);el.append(c)})}
+function renderDocs(){let docs=[['POH_DEGYA.pdf','Flughandbuch – Originalunterlage','docs/POH_DEGYA.pdf'],['W&B_DEGYA.pdf','Weight & Balance Unterlagen','docs/W&B_DEGYA.pdf'],['WB_EGYA.xls','Originale Excel-Berechnung','docs/WB_EGYA.xls'],['ATR833A-II_OI_Rev.pdf','Bedienungsanleitung Funkgerät','docs/ATR833A-II_OI_Rev.pdf']];let el=document.getElementById('docLinks');el.innerHTML='';docs.forEach(d=>{let c=document.createElement('div');c.className='card row';c.innerHTML=`<div><b>${esc(d[0])}</b><div class="muted">${esc(d[1])}</div></div><a class="secondary" style="text-decoration:none" href="${d[2]}" target="_blank">Öffnen</a>`;el.append(c)})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+['emptyW','emptyM','frontArm','rearArm','fuelArm','bagArm','density','pilot','copilot','rearL','rearR','baggage','fuel'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{}));
+calcWB();renderLists();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
