@@ -1,9 +1,19 @@
 {
-  "name": "Sundowner C23",
-  "short_name": "Sundowner",
-  "start_url": "./index.html",
+  "name": "Sundowner C23 – D-EGYA",
+  "short_name": "Sundowner C23",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b1220",
   "theme_color": "#101b2b",
-  "lang": "de"
+  "lang": "de",
+  "description": "Persönlicher Sundowner C23 Checklisten-Prototyp",
+  "icons": [
+    {
+      "src": "./images/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
